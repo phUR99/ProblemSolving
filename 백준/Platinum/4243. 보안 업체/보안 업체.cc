@@ -14,7 +14,7 @@ const ll LINF = 1e18 + 7;
 int n;
 int s;
 int arr[105];
-ll dp[105][105][105];
+ll dp[105][105][2];
 
 void input()
 {
@@ -33,26 +33,22 @@ void input()
   // }
   // cout << '\n';
 }
-ll func(int p, int l, int r)
+ll func(int l, int r, int side)
 {
-  
-  if (r - l + 1 == n)
-    return 0;
-  ll &ret = dp[p][l][r];
-  if(ret != -1)
-    return ret;
+  if (r - l + 1 == n) return 0;
+  ll &ret = dp[l][r][side];
+  if (ret != -1) return ret;
   ret = LINF;
+  int p = side ? r : l;
   ll remain = n - (r - l + 1);
-  if(l > 1)
-    ret = min(ret, func(l - 1, l - 1, r) + (arr[p] - arr[l - 1]) * remain);
-  if(r < n)
-    ret = min(ret, func(r + 1, l, r + 1) + (arr[r + 1] - arr[p]) * remain);
+  if (l > 1) ret = min(ret, func(l - 1, r, 0) + (arr[p] - arr[l - 1]) * remain);
+  if (r < n) ret = min(ret, func(l, r + 1, 1) + (arr[r + 1] - arr[p]) * remain);
   return ret;
 }
 
 int solve()
 {
-  ll ans = func(s, s, s);
+  ll ans = func(s, s, 0);
   cout << ans << '\n';
   return 0;
 }
